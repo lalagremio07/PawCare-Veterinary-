@@ -78,8 +78,10 @@ button {
 
 .login-card h2 {
     text-align: center;
-    font-size: 25px;
+    font-size: 27px;
     margin-bottom: 8px;
+    padding-top: -25px;
+  
 }
 
 .subtitle {
