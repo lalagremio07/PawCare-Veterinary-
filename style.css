@@ -126,7 +126,56 @@ button {
     font-size: 14px;
     font-weight: 400;
 }
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 32px;
+    font-weight: 700;
+    color: #F28C28;
+    margin-bottom: 35px;
+}
 
+.paw-logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    flex-shrink: 0;
+        margin-right: -25px;
+}
+.top-header {
+    width: 100%;
+    background: white;
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row;
+    border-bottom: 5px solid #F0DFCD;
+}
+
+.records-title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #F28C28;
+    font-size: 23px;
+    margin: 0;
+}
+
+.records-paw {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+     margin-right: -20px;
+}
+
+.notification {
+    font-size: 24px;
+    cursor: pointer;
+    margin-left: auto;
+}
 
 /* =================================
    BUTTONS
