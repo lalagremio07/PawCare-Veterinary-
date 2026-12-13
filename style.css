@@ -133,7 +133,7 @@ button {
     align-items: center;
     justify-content: center;
     gap: 12px;
-    font-size: 32px;
+    font-size: 35px;
     font-weight: 700;
     color: #F28C28;
     margin-bottom: 35px;
@@ -144,7 +144,7 @@ button {
     height: 85px;
     object-fit: contain;
     flex-shrink: 0;
-        margin-right: -25px;
+    margin-right: -27px;
 }
 .top-header {
     width: 100%;
