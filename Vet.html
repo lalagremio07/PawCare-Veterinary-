@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawCare Veterinary</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <section id="loginScreen" class="screen login-screen">
+
+        <div class="login-card">
+
+            <h1 class="logo">
+                <span class="paw">🐾</span> PawCare
+            </h1>
+
+            <h2>Welcome Vet!</h2>
+            <p class="subtitle">Please log in to continue</p>
+
+            <form id="loginForm">
+
+                <label>Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Vet@gmail.com" required>
+
+                <label>Password</label>
+                <input type="password" id="password"
+                    placeholder="Enter your Password" required>
+
+                <div class="remember">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Keep me logged in</label>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Log In
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- PET RECORDS SCREEN -->
+    <section id="recordsScreen" class="screen" hidden>
+
+        <header class="top-header">
+            <h2><span class="paw">🐾</span> Pet Health Records</h2>
+            <span class="notification">🔔</span>
+        </header>
+
+        <main class="main-content">
+
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchPet"
+                    placeholder="Search pet">
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" id="assignedTab"
+                    onclick="filterPets('assigned')">
+                    Assigned
+                </button>
+
+                <button class="tab" id="allTab"
+                    onclick="filterPets('all')">
+                    All Records
+                </button>
+            </div>
+
+            <div class="pet-list" id="petList">
+
+                <!-- BISCUIT -->
+                <div class="pet-card" data-name="Biscuit"
+                    data-type="assigned" onclick="openPet('Biscuit')">
+
+                    <img src="istockphoto-2190284869-612x612.jpg"
+                        alt="Biscuit">
+
+                    <div class="pet-info">
+                        <small>P-0102</small>
+                        <h3>Biscuit</h3>
+                        <p>Dog · Male</p>
+                    </div>
+
+                    <span class="arrow">›</span>
+                </div>
+
+
+                <!-- LUNA -->
+                <div class="pet-card" data-name="Luna"
+                    data-type="all" onclick="openPet('Luna')">
+
+                    <img src="b62f7464bc37d0e59e8b1daf9465017c.webp"
+                        alt="Luna">
+
+                    <div class="pet-info">
+                        <small>P-0103</small>
+                        <h3>Luna</h3>
+                        <p>Cat · Female</p>
+                    </div>
+
+                    <span class="arrow">›</span>
+                </div>
+
+
+                <!-- TIGER -->
+                <div class="pet-card" data-name="Tiger"
+                    data-type="all" onclick="openPet('Tiger')">
+
+                    <img src="da2bbaaeb5f02ad4aed5cd712728a09d.webp"
+                        alt="Tiger">
+
+                    <div class="pet-info">
+                        <small>P-0104</small>
+                        <h3>Tiger</h3>
+                        <p>Dog · Male</p>
+                    </div>
+
+                    <span class="arrow">›</span>
+                </div>
+
+
+                <!-- PUMPKIN -->
+                <div class="pet-card" data-name="Pumpkin"
+                    data-type="all" onclick="openPet('Pumpkin')">
+
+                    <img src="a-white-rabbit-sitting-on-a-pink-background-free-photo.webp"
+                        alt="Pumpkin">
+
+                    <div class="pet-info">
+                        <small>P-0105</small>
+                        <h3>Pumpkin</h3>
+                        <p>Rabbit · Female</p>
+                    </div>
+
+                    <span class="arrow">›</span>
+                </div>
+
+            </div>
+
+            <p id="noResults" hidden>No pets found.</p>
+
+        </main>
+
+        <nav class="bottom-nav">
+
+            <button class="nav-item active"
+                onclick="showScreen('recordsScreen')">
+                <span>📋</span>
+                Records
+            </button>
+
+            <button class="nav-item"
+                onclick="showScreen('loginScreen')">
+                <span>👤</span>
+                Account
+            </button>
+
+        </nav>
+
+    </section>
+
+
+    <!-- PET DETAILS SCREEN -->
+    <section id="detailsScreen" class="screen" hidden>
+
+        <header class="top-header">
+
+            <button class="back-btn"
+                onclick="showScreen('recordsScreen')">
+                ‹
+            </button>
+
+            <h2>Pet Health Records</h2>
+
+            <span class="header-space"></span>
+
+        </header>
+
+        <main class="details-container">
+
+            <div class="pet-profile">
+
+                <img id="detailImage"
+                    src="istockphoto-2190284869-612x612.jpg"
+                    alt="Pet profile">
+
+                <div>
+                    <h2 id="detailName">Biscuit</h2>
+                    <p id="detailDescription">
+                        Dog · Labrador · 2 Yrs. Old
+                    </p>
+
+                    <div class="pet-tags">
+                        <span id="detailGender">Male</span>
+                        <span id="detailWeight">18 kg</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <form id="recordForm">
+
+                <div class="form-group">
+                    <label>🩺 Diagnosis</label>
+                    <textarea id="diagnosis"
+                        placeholder="Enter Diagnosis Details"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>💊 Treatments</label>
+                    <textarea id="treatment"
+                        placeholder="Enter Treatment Details"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>💉 Prescription</label>
+                    <textarea id="prescription"
+                        placeholder="Enter Prescription Details"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>📅 Date</label>
+                    <input type="datetime-local"
+                        id="recordDate" required>
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Save Record
+                </button>
+
+                <button type="button" class="cancel-btn"
+                    onclick="showScreen('recordsScreen')">
+                    Cancel
+                </button>
+
+            </form>
+
+        </main>
+
+    </section>
+
+
+    <!-- SUCCESS SCREEN -->
+    <section id="successScreen" class="screen success-screen" hidden>
+
+        <button class="success-back"
+            onclick="showScreen('detailsScreen')">
+            ‹
+        </button>
+
+        <div class="success-card">
+
+            <img src="health saved.png" alt="Record saved">
+
+            <h2>Pet Health Records Saved!</h2>
+
+            <p>Your pet's health record has been successfully saved.</p>
+
+            <button class="primary-btn"
+                onclick="showScreen('recordsScreen')">
+                View Records
+            </button>
+
+            <button class="home-btn"
+                onclick="showScreen('recordsScreen')">
+                Home
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
